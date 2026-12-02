@@ -30,9 +30,9 @@ jobs:
             const issues = (await github.paginate(github.rest.issues.listForRepo, {
               ...context.repo,
               state: 'open',
-              assignee: '*',
               per_page: 100,
-            })).filter((i) => !i.pull_request && i.labels.some((l) => OPEN_LABELS.includes(l.name)));
+            })).filter((i) => !i.pull_request && i.assignees.length
+              && i.labels.some((l) => OPEN_LABELS.includes(l.name)));
 
             const maintainers = new Map();
             const isMaintainer = async (login) => {

@@ -63,12 +63,12 @@ jobs:
             if (assignees.length) {
               return reply(`@${user} 这个 issue 已由 @${assignees[0]} 认领。\nThis issue is already claimed by @${assignees[0]}.`);
             }
+            // The assignee filter reads an index that lags assignments by minutes
             const claims = (await github.paginate(github.rest.issues.listForRepo, {
               ...context.repo,
-              assignee: user,
               state: 'open',
               per_page: 100,
-            })).filter((i) => !i.pull_request);
+            })).filter((i) => !i.pull_request && i.assignees.some((a) => a.login === user));
             if (claims.length >= MAX_CLAIMS) {
               const list = claims.map((i) => `#${i.number}`).join(', ');
               return reply(`@${user} 你已认领 ${list}，同时最多 ${MAX_CLAIMS} 个，先完成或 \`/release\` 一个吧。\nYou already hold ${list}; the limit is ${MAX_CLAIMS} at a time. Finish or \`/release\` one first.`);
