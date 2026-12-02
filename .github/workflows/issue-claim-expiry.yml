@@ -66,7 +66,7 @@ jobs:
               const events = timelineItems.nodes;
 
               for (const { login } of issue.assignees) {
-                if (await isMaintainer(login)) continue;
+                // scratch: maintainer skip off
                 const hasPr = linked.nodes.some((pr) => pr.author?.login === login)
                   || events.some((e) => e.__typename === 'CrossReferencedEvent'
                     && e.source?.state === 'OPEN' && e.source.author?.login === login);
